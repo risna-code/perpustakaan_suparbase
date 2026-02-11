@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  /* Bright Blue Design System */
+  --background: #f0f7ff;
+  /* Extremely light blue */
+  --foreground: #0f172a;
+  /* Slate 900 for text */
+
+  --primary: #0ea5e9;
+  /* Sky 500 */
+  --primary-foreground: #ffffff;
+
+  --secondary: #e0f2fe;
+  /* Sky 100 */
+  --secondary-foreground: #0369a1;
+  /* Sky 700 */
+
+  --accent: #38bdf8;
+  /* Sky 400 */
+  --accent-foreground: #ffffff;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
+  --radius: 1.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c4a6e;
+    /* Deep ocean blue */
+    --foreground: #f0f9ff;
+    --primary: #38bdf8;
+    --primary-foreground: #0c4a6e;
+    --card: #082f49;
+    --card-foreground: #f0f9ff;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  /* Deep Blue Mesh Gradient */
+  background:
+    radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(186, 230, 253, 0.1) 0px, transparent 50%),
+    linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+  background-attachment: fixed;
+  background-size: 150% 150%;
+  animation: gradient-move 15s ease infinite alternate;
+}
+
+@keyframes gradient-move {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 8px);
+
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+/* Glassmorphism Utilities - Updated for Light Theme */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+  border: 2px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+  border: 2px solid rgba(0, 0, 0, 0);
+  background-clip: padding-box;
+}
